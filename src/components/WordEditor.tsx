@@ -3,7 +3,8 @@ import { User as FirebaseUser } from 'firebase/auth';
 import { collection, addDoc, updateDoc, doc, query, where, onSnapshot, orderBy, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { handleFirestoreError, OperationType } from '../FirestoreErrorHandler';
-import { Cloud, CloudOff, Save, FileText } from 'lucide-react';
+import { Cloud, CloudOff, Save, FileText, CheckCircle } from 'lucide-react';
+import * as mammoth from 'mammoth';
 
 interface WordEditorProps {
   user: FirebaseUser | null;
@@ -60,18 +61,36 @@ export default function WordEditor({ user }: WordEditorProps) {
     const handleOpenDoc = () => {
       const input = document.createElement('input');
       input.type = 'file';
-      input.accept = '.txt,.html';
+      input.accept = '.docx,.txt,.html';
       input.onchange = (e) => {
         const file = (e.target as HTMLInputElement).files?.[0];
         if (file) {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            if (editorRef.current) {
-              editorRef.current.innerHTML = e.target?.result as string;
-              handleInput();
-            }
-          };
-          reader.readAsText(file);
+          if (file.name.endsWith('.docx')) {
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+              const arrayBuffer = e.target?.result as ArrayBuffer;
+              try {
+                const result = await mammoth.convertToHtml({ arrayBuffer });
+                if (editorRef.current) {
+                  editorRef.current.innerHTML = result.value;
+                  handleInput();
+                }
+              } catch (error) {
+                console.error("Error parsing DOCX:", error);
+                alert("Failed to open the Word document.");
+              }
+            };
+            reader.readAsArrayBuffer(file);
+          } else {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              if (editorRef.current) {
+                editorRef.current.innerHTML = e.target?.result as string;
+                handleInput();
+              }
+            };
+            reader.readAsText(file);
+          }
         }
       };
       input.click();
@@ -246,6 +265,32 @@ export default function WordEditor({ user }: WordEditorProps) {
           {/* Page Number Indicator (Floating) */}
           <div className="absolute -left-24 top-0 text-[10px] text-gray-400 font-medium uppercase tracking-widest vertical-text">
             Page 1
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Status Bar */}
+      <div className="h-6 bg-[#2b579a] text-white flex items-center justify-between px-4 text-[11px]">
+        <div className="flex items-center gap-4">
+          <span className="hover:bg-white/10 px-2 py-0.5 cursor-pointer rounded">Page 1 of 1</span>
+          <span className="hover:bg-white/10 px-2 py-0.5 cursor-pointer rounded">{wordCount} words</span>
+          <span className="hover:bg-white/10 px-2 py-0.5 cursor-pointer rounded flex items-center gap-1">
+            <CheckCircle size={10} /> English (US)
+          </span>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <button onClick={() => setZoomLevel(Math.max(0.5, zoomLevel - 0.1))} className="hover:bg-white/10 p-0.5 rounded">-</button>
+            <input 
+              type="range" 
+              min="50" 
+              max="200" 
+              value={Math.round(zoomLevel * 100)} 
+              onChange={(e) => setZoomLevel(parseInt(e.target.value) / 100)}
+              className="w-24 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer"
+            />
+            <button onClick={() => setZoomLevel(Math.min(2, zoomLevel + 0.1))} className="hover:bg-white/10 p-0.5 rounded">+</button>
+            <span className="w-8 text-right">{Math.round(zoomLevel * 100)}%</span>
           </div>
         </div>
       </div>

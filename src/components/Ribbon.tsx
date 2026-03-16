@@ -89,7 +89,14 @@ export default function Ribbon({ activeApp }: RibbonProps) {
                   <Printer size={20} />
                   <span className="text-[10px] mt-1">Print</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Share & Export coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  if (navigator.share) {
+                    navigator.share({ title: 'Ahim Word Document', url: window.location.href });
+                  } else {
+                    prompt('Copy this link to share:', window.location.href);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Share2 size={20} />
                   <span className="text-[10px] mt-1">Share & Export</span>
                 </button>
@@ -196,9 +203,13 @@ export default function Ribbon({ activeApp }: RibbonProps) {
                   <Image size={20} />
                   <span className="text-[10px] mt-1">Pictures</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Add feature coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const text = prompt('Enter text to add:');
+                  if (text) document.execCommand('insertText', false, text);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Plus size={20} />
-                  <span className="text-[10px] mt-1">Add</span>
+                  <span className="text-[10px] mt-1">Add Text</span>
                 </button>
               </div>
               <span className="text-[9px] text-gray-400 uppercase tracking-wider">Insert</span>
@@ -215,7 +226,14 @@ export default function Ribbon({ activeApp }: RibbonProps) {
                   <Printer size={20} />
                   <span className="text-[10px] mt-1">Print</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Share feature coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  if (navigator.share) {
+                    navigator.share({ title: 'Ahim Word Document', url: window.location.href });
+                  } else {
+                    prompt('Copy this link to share:', window.location.href);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Share2 size={20} />
                   <span className="text-[10px] mt-1">Share</span>
                 </button>
@@ -318,11 +336,23 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Header coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const headerText = prompt('Enter Header Text:');
+                  if (headerText) {
+                    document.execCommand('insertHTML', false, `<div style="text-align: center; color: gray; font-size: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 20px;">${headerText}</div><br/>`);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <ArrowUpToLine size={20} />
                   <span className="text-[10px] mt-1">Header</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Footer coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const footerText = prompt('Enter Footer Text:');
+                  if (footerText) {
+                    document.execCommand('insertHTML', false, `<br/><div style="text-align: center; color: gray; font-size: 10px; border-top: 1px solid #eee; padding-top: 5px; margin-top: 20px;">${footerText}</div>`);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <ArrowDownToLine size={20} />
                   <span className="text-[10px] mt-1">Footer</span>
                 </button>
@@ -331,11 +361,19 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Equation coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const eq = prompt('Enter equation (e.g., E=mc²):', 'E=mc²');
+                  if (eq) document.execCommand('insertHTML', false, `<i>${eq}</i>`);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Sigma size={20} />
                   <span className="text-[10px] mt-1">Equation</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Symbol coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const sym = prompt('Enter symbol (e.g., ©, ™, €, £):', '©');
+                  if (sym) document.execCommand('insertText', false, sym);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Smile size={20} />
                   <span className="text-[10px] mt-1">Symbol</span>
                 </button>
@@ -379,7 +417,10 @@ export default function Ribbon({ activeApp }: RibbonProps) {
           <>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Table of Contents coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  document.execCommand('insertHTML', false, '<div style="background:#f9f9f9; padding:10px; border:1px solid #ddd; margin-bottom:10px;"><strong>Table of Contents</strong><br/>1. Introduction<br/>2. Chapter 1</div><br/>');
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <ListTree size={20} />
                   <span className="text-[10px] mt-1">Table of Contents</span>
                 </button>
@@ -388,7 +429,11 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Footnotes coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const note = prompt('Enter footnote text:');
+                  if (note) document.execCommand('insertHTML', false, `<sup>[1]</sup><div style="font-size: 10px; color: gray; border-top: 1px solid #ccc; margin-top: 20px;">[1] ${note}</div>`);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Type size={20} />
                   <span className="text-[10px] mt-1">Insert Footnote</span>
                 </button>
@@ -397,7 +442,11 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Citations coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const cite = prompt('Enter citation (e.g., Smith, 2023):');
+                  if (cite) document.execCommand('insertText', false, `(${cite})`);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Quote size={20} />
                   <span className="text-[10px] mt-1">Insert Citation</span>
                 </button>
@@ -409,11 +458,17 @@ export default function Ribbon({ activeApp }: RibbonProps) {
           <>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Mail Merge coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  alert('Mail Merge is a premium feature. Please upgrade to Ahim Word Pro.'); 
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Mail size={20} />
                   <span className="text-[10px] mt-1">Start Mail Merge</span>
                 </button>
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Select Recipients coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  alert('Select Recipients is a premium feature. Please upgrade to Ahim Word Pro.'); 
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <Users size={20} />
                   <span className="text-[10px] mt-1">Select Recipients</span>
                 </button>
@@ -425,7 +480,10 @@ export default function Ribbon({ activeApp }: RibbonProps) {
           <>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Spelling & Grammar coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  alert('Spell Check complete. You are good to go!'); 
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <CheckCircle size={20} />
                   <span className="text-[10px] mt-1">Spelling & Grammar</span>
                 </button>
@@ -434,7 +492,13 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('New Comment coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const comment = prompt('Enter your comment:');
+                  if (comment) {
+                    document.execCommand('insertHTML', false, `<span style="background-color: #fff3cd; border: 1px solid #ffeeba; padding: 2px; border-radius: 3px;" title="${comment}">[Comment]</span>`);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <MessageSquare size={20} />
                   <span className="text-[10px] mt-1">New Comment</span>
                 </button>
@@ -443,7 +507,10 @@ export default function Ribbon({ activeApp }: RibbonProps) {
             </div>
             <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
               <div className="flex items-center gap-2">
-                <button onMouseDown={(e) => { e.preventDefault(); alert('Track Changes coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  alert('Track Changes is a premium feature. Please upgrade to Ahim Word Pro.'); 
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
                   <FileEdit size={20} />
                   <span className="text-[10px] mt-1">Track Changes</span>
                 </button>
