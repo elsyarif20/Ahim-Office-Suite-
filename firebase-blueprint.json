@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "WordDocument": {
+      "title": "Word Document",
+      "description": "A document created in the Word editor",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the document" },
+        "content": { "type": "string", "description": "HTML content of the document" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["title", "content", "authorId", "createdAt", "updatedAt"]
+    },
+    "ExcelSheet": {
+      "title": "Excel Sheet",
+      "description": "A spreadsheet created in the Excel editor",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the spreadsheet" },
+        "data": { "type": "string", "description": "JSON stringified 2D array of cell values" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["title", "data", "authorId", "createdAt", "updatedAt"]
+    },
+    "PptPresentation": {
+      "title": "PowerPoint Presentation",
+      "description": "A presentation created in the PPT editor",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the presentation" },
+        "slides": { "type": "string", "description": "JSON stringified array of slide objects" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["title", "slides", "authorId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/documents": { "schema": "WordDocument", "description": "Collection of Word documents" },
+    "/spreadsheets": { "schema": "ExcelSheet", "description": "Collection of Excel spreadsheets" },
+    "/presentations": { "schema": "PptPresentation", "description": "Collection of PPT presentations" }
+  }
+}

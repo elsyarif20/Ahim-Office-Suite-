@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: documents
+    // Fields: title (string), content (string), authorId (string), createdAt (string), updatedAt (string)
+    //
+    // Collection: spreadsheets
+    // Fields: title (string), data (string), authorId (string), createdAt (string), updatedAt (string)
+    //
+    // Collection: presentations
+    // Fields: title (string), slides (string), authorId (string), createdAt (string), updatedAt (string)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(authorId) {
+      return isAuthenticated() && request.auth.uid == authorId;
+    }
+
+    function isValidString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function isValidDocument(data) {
+      return data.keys().hasAll(['title', 'content', 'authorId', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['title', 'content', 'authorId', 'createdAt', 'updatedAt']) &&
+             isValidString(data.title, 200) &&
+             isValidString(data.content, 1000000) && // 1MB limit
+             data.authorId == request.auth.uid &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidSpreadsheet(data) {
+      return data.keys().hasAll(['title', 'data', 'authorId', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['title', 'data', 'authorId', 'createdAt', 'updatedAt']) &&
+             isValidString(data.title, 200) &&
+             isValidString(data.data, 1000000) &&
+             data.authorId == request.auth.uid &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidPresentation(data) {
+      return data.keys().hasAll(['title', 'slides', 'authorId', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['title', 'slides', 'authorId', 'createdAt', 'updatedAt']) &&
+             isValidString(data.title, 200) &&
+             isValidString(data.slides, 1000000) &&
+             data.authorId == request.auth.uid &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    match /documents/{docId} {
+      allow read: if isOwner(resource.data.authorId);
+      allow create: if isAuthenticated() && isValidDocument(request.resource.data);
+      allow update: if isOwner(resource.data.authorId) && isValidDocument(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(resource.data.authorId);
+    }
+
+    match /spreadsheets/{sheetId} {
+      allow read: if isOwner(resource.data.authorId);
+      allow create: if isAuthenticated() && isValidSpreadsheet(request.resource.data);
+      allow update: if isOwner(resource.data.authorId) && isValidSpreadsheet(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(resource.data.authorId);
+    }
+
+    match /presentations/{presId} {
+      allow read: if isOwner(resource.data.authorId);
+      allow create: if isAuthenticated() && isValidPresentation(request.resource.data);
+      allow update: if isOwner(resource.data.authorId) && isValidPresentation(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(resource.data.authorId);
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}
