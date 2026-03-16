@@ -51,6 +51,14 @@ export default function PptEditor({ user }: PptEditorProps) {
     return () => unsubscribe();
   }, [user]);
 
+  useEffect(() => {
+    const handleSaveEvent = () => {
+      saveToCloud();
+    };
+    window.addEventListener('save-document', handleSaveEvent);
+    return () => window.removeEventListener('save-document', handleSaveEvent);
+  }, [presId, user, isSaving, slides]);
+
   const saveToCloud = async () => {
     if (!user) return;
     setIsSaving(true);

@@ -17,6 +17,9 @@ export default function WordEditor({ user }: WordEditorProps) {
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
   const [myDocs, setMyDocs] = useState<{id: string, title: string}[]>([]);
   const [showDocList, setShowDocList] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [pageColor, setPageColor] = useState('#ffffff');
+  const [margins, setMargins] = useState('96px');
 
   const handleInput = () => {
     const text = editorRef.current?.innerText || '';
@@ -46,6 +49,62 @@ export default function WordEditor({ user }: WordEditorProps) {
 
     return () => unsubscribe();
   }, [user]);
+
+  useEffect(() => {
+    const handleSaveEvent = () => saveToCloud();
+    const handleNewDoc = () => {
+      if (editorRef.current) editorRef.current.innerHTML = '';
+      setDocId(null);
+      setWordCount(0);
+    };
+    const handleOpenDoc = () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.txt,.html';
+      input.onchange = (e) => {
+        const file = (e.target as HTMLInputElement).files?.[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            if (editorRef.current) {
+              editorRef.current.innerHTML = e.target?.result as string;
+              handleInput();
+            }
+          };
+          reader.readAsText(file);
+        }
+      };
+      input.click();
+    };
+    const handleZoom = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      setZoomLevel(prev => detail === 'in' ? Math.min(prev + 0.1, 2) : Math.max(prev - 0.1, 0.5));
+    };
+    const handlePageColor = (e: Event) => {
+      const color = (e as CustomEvent).detail;
+      if (color) setPageColor(color);
+    };
+    const handleMargins = (e: Event) => {
+      const margin = (e as CustomEvent).detail;
+      if (margin) setMargins(`${margin}px`);
+    };
+
+    window.addEventListener('save-document', handleSaveEvent);
+    window.addEventListener('new-document', handleNewDoc);
+    window.addEventListener('open-document', handleOpenDoc);
+    window.addEventListener('change-zoom', handleZoom);
+    window.addEventListener('change-page-color', handlePageColor);
+    window.addEventListener('change-margins', handleMargins);
+
+    return () => {
+      window.removeEventListener('save-document', handleSaveEvent);
+      window.removeEventListener('new-document', handleNewDoc);
+      window.removeEventListener('open-document', handleOpenDoc);
+      window.removeEventListener('change-zoom', handleZoom);
+      window.removeEventListener('change-page-color', handlePageColor);
+      window.removeEventListener('change-margins', handleMargins);
+    };
+  }, [docId, user, isSaving]); // Need dependencies because saveToCloud uses them
 
   const saveToCloud = async () => {
     if (!user || !editorRef.current) return;
@@ -169,16 +228,18 @@ export default function WordEditor({ user }: WordEditorProps) {
       </div>
 
       <div className="flex-1 overflow-auto p-12 flex justify-center no-scrollbar">
-        <div className="relative">
+        <div className="relative" style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top center', transition: 'transform 0.2s' }}>
           {/* Page Shadow/Border */}
           <div
             ref={editorRef}
             contentEditable
             onInput={handleInput}
-            className="bg-white w-[816px] min-h-[1056px] shadow-[0_0_10px_rgba(0,0,0,0.1)] p-[96px] outline-none text-[11pt] font-['Calibri',sans-serif] leading-normal text-[#323130] text-justify"
+            className="w-[816px] min-h-[1056px] shadow-[0_0_10px_rgba(0,0,0,0.1)] outline-none text-[11pt] font-['Calibri',sans-serif] leading-normal text-[#323130] text-justify"
             style={{ 
               minHeight: '1056px',
-              boxShadow: '0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.1)'
+              boxShadow: '0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.1)',
+              backgroundColor: pageColor,
+              padding: margins
             }}
           />
           

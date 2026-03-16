@@ -70,6 +70,12 @@ export default function App() {
             <Grid size={20} />
           </button>
           <div className="font-semibold text-lg flex items-center gap-2">
+            <img 
+              src="/logo.png" 
+              alt="Ahim Office Suite Logo" 
+              className="h-6 w-6 rounded-full object-cover bg-white shadow-sm" 
+              onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+            />
             {appNames[activeApp]}
             <span className="font-normal opacity-80 text-sm">| Ahim Suite</span>
           </div>
@@ -122,6 +128,14 @@ export default function App() {
       <div className="flex-1 flex overflow-hidden">
         {/* App Launcher Sidebar */}
         <aside className="w-12 bg-white border-r border-gray-200 flex flex-col items-center py-4 gap-4 z-40">
+          <div className="mb-2">
+            <img 
+              src="/logo.png" 
+              alt="Logo" 
+              className="w-8 h-8 rounded-full object-cover shadow-sm" 
+              onError={(e) => { e.currentTarget.style.display = 'none'; }} 
+            />
+          </div>
           <button 
             onClick={() => setActiveApp('word')}
             className={`p-2 rounded transition-all ${activeApp === 'word' ? 'bg-blue-50 text-[#2b579a]' : 'text-gray-500 hover:bg-gray-100'}`}

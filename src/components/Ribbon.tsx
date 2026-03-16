@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { 
   Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight, AlignJustify,
   Type, Scissors, Copy, Clipboard, List, ListOrdered, Image, Table as TableIcon,
-  Plus, Save, Printer, Share2, Search, FileText, ChevronDown
+  Plus, Save, Printer, Share2, Search, FileText, ChevronDown,
+  Info, FilePlus, FolderOpen, Palette, Edit3, Shapes, ArrowUpToLine, ArrowDownToLine,
+  Sigma, Smile, PaintBucket, LayoutTemplate, Maximize, Columns, Indent,
+  Layers, ListTree, Quote, Mail, Users, CheckCircle, MessageSquare, FileEdit,
+  BookOpen, Ruler, ZoomIn, ZoomOut
 } from 'lucide-react';
 
 interface RibbonProps {
@@ -13,7 +17,7 @@ export default function Ribbon({ activeApp }: RibbonProps) {
   const [activeTab, setActiveTab] = useState('Home');
 
   const tabs = {
-    word: ['File', 'Home', 'Insert', 'Layout', 'References', 'Review', 'View'],
+    word: ['File', 'Home', 'Insert', 'Design', 'Layout', 'References', 'Mailings', 'Review', 'View'],
     excel: ['File', 'Home', 'Insert', 'Page Layout', 'Formulas', 'Data', 'Review', 'View'],
     ppt: ['File', 'Home', 'Insert', 'Design', 'Transitions', 'Animations', 'Slide Show', 'Review', 'View'],
     pdf: ['File', 'Edit', 'View', 'Annotate', 'Fill & Sign', 'Tools', 'Protect']
@@ -56,103 +60,418 @@ export default function Ribbon({ activeApp }: RibbonProps) {
 
       {/* Ribbon Content */}
       <div className="h-24 flex items-center px-4 py-2 gap-6 overflow-x-auto no-scrollbar">
-        {/* Clipboard Group */}
-        <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
-          <div className="flex items-center gap-2">
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Clipboard size={20} />
-              <span className="text-[10px] mt-1">Paste</span>
-            </button>
-            <div className="flex flex-col gap-1">
-              <button className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
-                <Scissors size={12} /> Cut
-              </button>
-              <button className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
-                <Copy size={12} /> Copy
-              </button>
-            </div>
-          </div>
-          <span className="text-[9px] text-gray-400 uppercase tracking-wider">Clipboard</span>
-        </div>
-
-        {/* Font Group */}
-        <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <div className="flex items-center bg-gray-50 border border-gray-200 rounded px-2 py-1 gap-2">
-                <span className="text-xs">Calibri</span>
-                <ChevronDown size={12} />
+        {activeTab === 'File' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-4">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Ahim Word - Document Editor v1.0'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Info size={20} />
+                  <span className="text-[10px] mt-1">Info</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new Event('new-document')); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <FilePlus size={20} />
+                  <span className="text-[10px] mt-1">New</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new Event('open-document')); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <FolderOpen size={20} />
+                  <span className="text-[10px] mt-1">Open</span>
+                </button>
               </div>
-              <div className="flex items-center bg-gray-50 border border-gray-200 rounded px-2 py-1 gap-2">
-                <span className="text-xs">11</span>
-                <ChevronDown size={12} />
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Document</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-4">
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new Event('save-document')); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Save size={20} />
+                  <span className="text-[10px] mt-1">Save</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); window.print(); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Printer size={20} />
+                  <span className="text-[10px] mt-1">Print</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Share & Export coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Share2 size={20} />
+                  <span className="text-[10px] mt-1">Share & Export</span>
+                </button>
               </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Actions</span>
             </div>
-            <div className="flex items-center gap-1">
-              <button className="p-1.5 hover:bg-gray-100 rounded" title="Bold"><Bold size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded" title="Italic"><Italic size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded" title="Underline"><Underline size={14} /></button>
-              <div className="w-px h-4 bg-gray-200 mx-1" />
-              <button className="p-1.5 hover:bg-gray-100 rounded"><Type size={14} /></button>
+          </>
+        ) : activeTab === 'Home' ? (
+          <>
+            {/* Clipboard Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button 
+                  onMouseDown={(e) => { 
+                    e.preventDefault(); 
+                    navigator.clipboard.readText().then(text => document.execCommand('insertText', false, text)).catch(() => alert('Clipboard access denied. Use Ctrl+V.')); 
+                  }} 
+                  className="flex flex-col items-center p-1 hover:bg-gray-100 rounded"
+                >
+                  <Clipboard size={20} />
+                  <span className="text-[10px] mt-1">Paste</span>
+                </button>
+                <div className="flex flex-col gap-1">
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('cut', false); }} className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
+                    <Scissors size={12} /> Cut
+                  </button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('copy', false); }} className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
+                    <Copy size={12} /> Copy
+                  </button>
+                </div>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Clipboard</span>
             </div>
-          </div>
-          <span className="text-[9px] text-gray-400 uppercase tracking-wider">Font</span>
-        </div>
 
-        {/* Paragraph Group */}
-        <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-1">
-              <button className="p-1.5 hover:bg-gray-100 rounded"><List size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded"><ListOrdered size={14} /></button>
+            {/* Font Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                  <select 
+                    onChange={(e) => document.execCommand('fontName', false, e.target.value)}
+                    className="bg-gray-50 border border-gray-200 rounded px-2 py-1 text-xs outline-none cursor-pointer"
+                  >
+                    <option value="Calibri">Calibri</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                  </select>
+                  <select 
+                    onChange={(e) => document.execCommand('fontSize', false, e.target.value)}
+                    className="bg-gray-50 border border-gray-200 rounded px-2 py-1 text-xs outline-none cursor-pointer"
+                  >
+                    <option value="1">8</option>
+                    <option value="2">10</option>
+                    <option value="3">12</option>
+                    <option value="4">14</option>
+                    <option value="5">18</option>
+                    <option value="6">24</option>
+                    <option value="7">36</option>
+                  </select>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('bold', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Bold"><Bold size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('italic', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Italic"><Italic size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('underline', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Underline"><Underline size={14} /></button>
+                  <div className="w-px h-4 bg-gray-200 mx-1" />
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('strikeThrough', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Strikethrough"><Type size={14} /></button>
+                </div>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Font</span>
             </div>
-            <div className="flex items-center gap-1">
-              <button className="p-1.5 hover:bg-gray-100 rounded"><AlignLeft size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded"><AlignCenter size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded"><AlignRight size={14} /></button>
-              <button className="p-1.5 hover:bg-gray-100 rounded"><AlignJustify size={14} /></button>
+
+            {/* Paragraph Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-1">
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('insertUnorderedList', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Bullet List"><List size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('insertOrderedList', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Numbered List"><ListOrdered size={14} /></button>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('justifyLeft', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Align Left"><AlignLeft size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('justifyCenter', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Align Center"><AlignCenter size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('justifyRight', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Align Right"><AlignRight size={14} /></button>
+                  <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('justifyFull', false); }} className="p-1.5 hover:bg-gray-100 rounded" title="Justify"><AlignJustify size={14} /></button>
+                </div>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Paragraph</span>
             </div>
-          </div>
-          <span className="text-[9px] text-gray-400 uppercase tracking-wider">Paragraph</span>
-        </div>
 
-        {/* Insert Group */}
-        <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
-          <div className="flex items-center gap-4">
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <TableIcon size={20} />
-              <span className="text-[10px] mt-1">Table</span>
-            </button>
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Image size={20} />
-              <span className="text-[10px] mt-1">Pictures</span>
-            </button>
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Plus size={20} />
-              <span className="text-[10px] mt-1">Add</span>
-            </button>
-          </div>
-          <span className="text-[9px] text-gray-400 uppercase tracking-wider">Insert</span>
-        </div>
+            {/* Insert Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-4">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Table insertion coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <TableIcon size={20} />
+                  <span className="text-[10px] mt-1">Table</span>
+                </button>
+                <button onMouseDown={(e) => { 
+                    e.preventDefault(); 
+                    const url = prompt('Enter image URL:');
+                    if (url) document.execCommand('insertImage', false, url);
+                  }} 
+                  className="flex flex-col items-center p-1 hover:bg-gray-100 rounded"
+                >
+                  <Image size={20} />
+                  <span className="text-[10px] mt-1">Pictures</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Add feature coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Plus size={20} />
+                  <span className="text-[10px] mt-1">Add</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Insert</span>
+            </div>
 
-        {/* Actions Group */}
-        <div className="flex flex-col items-center justify-between h-full">
-          <div className="flex items-center gap-4">
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Save size={20} />
-              <span className="text-[10px] mt-1">Save</span>
-            </button>
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Printer size={20} />
-              <span className="text-[10px] mt-1">Print</span>
-            </button>
-            <button className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
-              <Share2 size={20} />
-              <span className="text-[10px] mt-1">Share</span>
-            </button>
+            {/* Actions Group */}
+            <div className="flex flex-col items-center justify-between h-full">
+              <div className="flex items-center gap-4">
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new Event('save-document')); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Save size={20} />
+                  <span className="text-[10px] mt-1">Save</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); window.print(); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Printer size={20} />
+                  <span className="text-[10px] mt-1">Print</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Share feature coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Share2 size={20} />
+                  <span className="text-[10px] mt-1">Share</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Actions</span>
+            </div>
+            {/* Styles Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('formatBlock', false, 'H1'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Palette size={20} />
+                  <span className="text-[10px] mt-1">Styles</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Styles</span>
+            </div>
+
+            {/* Editing Group */}
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex flex-col gap-1">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const text = prompt('Find text:');
+                  if (text) window.find(text);
+                }} className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
+                  <Search size={12} /> Find
+                </button>
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const findText = prompt('Find text to replace:');
+                  if (findText && window.find(findText)) {
+                    const replaceText = prompt('Replace with:');
+                    if (replaceText !== null) document.execCommand('insertText', false, replaceText);
+                  }
+                }} className="flex items-center gap-2 px-2 py-0.5 hover:bg-gray-100 rounded text-[10px]">
+                  <Edit3 size={12} /> Replace
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Editing</span>
+            </div>
+          </>
+        ) : activeTab === 'Insert' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); document.execCommand('insertHorizontalRule', false); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <FileText size={20} />
+                  <span className="text-[10px] mt-1">Page Break</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Pages</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const rows = prompt('Number of rows:', '3');
+                  const cols = prompt('Number of columns:', '3');
+                  if (rows && cols) {
+                    let tableHTML = '<table border="1" style="width:100%; border-collapse:collapse; margin-bottom: 1rem;">';
+                    for (let i = 0; i < parseInt(rows); i++) {
+                      tableHTML += '<tr>';
+                      for (let j = 0; j < parseInt(cols); j++) {
+                        tableHTML += '<td style="padding: 8px; border: 1px solid #ccc;">Cell</td>';
+                      }
+                      tableHTML += '</tr>';
+                    }
+                    tableHTML += '</table><br/>';
+                    document.execCommand('insertHTML', false, tableHTML);
+                  }
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <TableIcon size={20} />
+                  <span className="text-[10px] mt-1">Table</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Tables</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { 
+                    e.preventDefault(); 
+                    const url = prompt('Enter image URL:');
+                    if (url) document.execCommand('insertImage', false, url);
+                  }} 
+                  className="flex flex-col items-center p-1 hover:bg-gray-100 rounded"
+                >
+                  <Image size={20} />
+                  <span className="text-[10px] mt-1">Pictures</span>
+                </button>
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const url = prompt('Enter link URL:');
+                  if (url) document.execCommand('createLink', false, url);
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Shapes size={20} />
+                  <span className="text-[10px] mt-1">Link</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Illustrations</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Header coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <ArrowUpToLine size={20} />
+                  <span className="text-[10px] mt-1">Header</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Footer coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <ArrowDownToLine size={20} />
+                  <span className="text-[10px] mt-1">Footer</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Header & Footer</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Equation coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Sigma size={20} />
+                  <span className="text-[10px] mt-1">Equation</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Symbol coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Smile size={20} />
+                  <span className="text-[10px] mt-1">Symbol</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Symbols</span>
+            </div>
+          </>
+        ) : activeTab === 'Design' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const color = prompt('Enter page color (e.g. #ffcccc or lightblue):', '#ffffff');
+                  if (color) window.dispatchEvent(new CustomEvent('change-page-color', { detail: color }));
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <PaintBucket size={20} />
+                  <span className="text-[10px] mt-1">Page Color</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Page Background</span>
+            </div>
+          </>
+        ) : activeTab === 'Layout' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { 
+                  e.preventDefault(); 
+                  const margin = prompt('Enter margin in pixels (e.g. 40, 96):', '96');
+                  if (margin) window.dispatchEvent(new CustomEvent('change-margins', { detail: margin }));
+                }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <LayoutTemplate size={20} />
+                  <span className="text-[10px] mt-1">Margins</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Page Setup</span>
+            </div>
+          </>
+        ) : activeTab === 'References' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Table of Contents coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <ListTree size={20} />
+                  <span className="text-[10px] mt-1">Table of Contents</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Table of Contents</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Footnotes coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Type size={20} />
+                  <span className="text-[10px] mt-1">Insert Footnote</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Footnotes</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Citations coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Quote size={20} />
+                  <span className="text-[10px] mt-1">Insert Citation</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Citations & Bibliography</span>
+            </div>
+          </>
+        ) : activeTab === 'Mailings' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Mail Merge coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Mail size={20} />
+                  <span className="text-[10px] mt-1">Start Mail Merge</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Select Recipients coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <Users size={20} />
+                  <span className="text-[10px] mt-1">Select Recipients</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Start Mail Merge</span>
+            </div>
+          </>
+        ) : activeTab === 'Review' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Spelling & Grammar coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <CheckCircle size={20} />
+                  <span className="text-[10px] mt-1">Spelling & Grammar</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Proofing</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('New Comment coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <MessageSquare size={20} />
+                  <span className="text-[10px] mt-1">New Comment</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Comments</span>
+            </div>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); alert('Track Changes coming soon!'); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <FileEdit size={20} />
+                  <span className="text-[10px] mt-1">Track Changes</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Tracking</span>
+            </div>
+          </>
+        ) : activeTab === 'View' ? (
+          <>
+            <div className="flex flex-col items-center justify-between h-full border-r border-gray-200 pr-4">
+              <div className="flex items-center gap-2">
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('change-zoom', { detail: 'in' })); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <ZoomIn size={20} />
+                  <span className="text-[10px] mt-1">Zoom In</span>
+                </button>
+                <button onMouseDown={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('change-zoom', { detail: 'out' })); }} className="flex flex-col items-center p-1 hover:bg-gray-100 rounded">
+                  <ZoomOut size={20} />
+                  <span className="text-[10px] mt-1">Zoom Out</span>
+                </button>
+              </div>
+              <span className="text-[9px] text-gray-400 uppercase tracking-wider">Zoom</span>
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center justify-center w-full h-full text-gray-400 text-sm italic">
+            {activeTab} features coming soon...
           </div>
-          <span className="text-[9px] text-gray-400 uppercase tracking-wider">Actions</span>
-        </div>
+        )}
       </div>
     </div>
   );

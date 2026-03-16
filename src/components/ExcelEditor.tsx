@@ -44,6 +44,14 @@ export default function ExcelEditor({ user }: ExcelEditorProps) {
     return () => unsubscribe();
   }, [user]);
 
+  useEffect(() => {
+    const handleSaveEvent = () => {
+      saveToCloud();
+    };
+    window.addEventListener('save-document', handleSaveEvent);
+    return () => window.removeEventListener('save-document', handleSaveEvent);
+  }, [sheetId, user, isSaving, data]);
+
   const saveToCloud = async () => {
     if (!user) return;
     setIsSaving(true);
